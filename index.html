@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>For you</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;500;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#120a2a;color:#f6efff;font-family:Outfit,system-ui,sans-serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.s{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;opacity:0;visibility:hidden;transform:scale(1.15);transition:1.1s;background:radial-gradient(ellipse at 50% 80%,#4a2370,#120a2a 70%)}
+.s.on{opacity:1;visibility:visible;transform:none}
+h1{font-size:clamp(72px,24vw,170px);font-weight:800;color:transparent;-webkit-text-stroke:2px #e9b8ff;filter:drop-shadow(0 0 18px #c65cff)}
+h2{font-weight:300;font-size:clamp(22px,6vw,34px)}
+.n{font-family:'Great Vibes',cursive;font-size:clamp(46px,14vw,90px);color:#ffb3dd;text-shadow:0 0 20px #ff4fb4;line-height:1.1}
+button{font:500 16px Outfit,sans-serif;color:#fff;background:#8b46c9;border:1px solid #e9b8ff;border-radius:40px;padding:13px 28px;box-shadow:0 0 22px #a44de8;cursor:pointer;z-index:4}
+/* dance */
+.beam{position:absolute;top:-10%;left:50%;width:130px;height:90%;margin-left:-65px;background:linear-gradient(#fff5,transparent);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);transform-origin:top;animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+.pair{display:flex;gap:4px;height:100px;align-items:flex-end;animation:dance 2.4s ease-in-out infinite}
+.pair i{width:54px;height:70px;border-radius:30px 30px 18px 18px;background:#ffd6a5;position:relative}
+.pair i+i{background:#ffb3dd}
+.pair i:before{content:"";position:absolute;bottom:98%;left:13px;border:14px solid transparent;border-bottom:30px solid #b77bff;border-top:0}
+.pair i:after{content:"◠ ◠";position:absolute;inset:18px 0 0;color:#3a1c52;font-size:15px}
+@keyframes dance{25%{transform:translateX(-22px) rotate(-7deg)}75%{transform:translateX(22px) rotate(7deg)}}
+/* booth */
+.booth{width:200px;height:320px;overflow:hidden;border-radius:100px 100px 6px 6px;border:3px solid #c65cff;box-shadow:0 0 30px #a44de8;background:repeating-linear-gradient(90deg,#3b1866 0 14px,#561f86 14px 28px);position:relative}
+.strip{position:absolute;left:40px;top:0;width:114px;background:#fff;padding:8px 8px 2px;transform:translateY(-102%);transition:transform 4s linear .8s}
+.on .strip{transform:translateY(12px)}
+.strip div{height:86px;margin-bottom:6px;background:linear-gradient(135deg,#ffb3dd,#8b6cf0) center/cover;display:flex;align-items:center;justify-content:center;font-size:30px}
+/* letter */
+.card{max-width:340px;text-align:left;background:#ffffff14;border:1px solid #e9b8ff;border-radius:6px;padding:26px;line-height:1.7;box-shadow:0 0 30px #a44de866;transform:rotate(-2deg)}
+.card p{min-height:190px;font-weight:300;white-space:pre-line}
+/* toast */
+.glasses{display:flex;font-size:90px}
+.glasses b{transition:transform 1s;font-size:130px}
+.clink .glasses b{transform:scale(1.3) rotate(-8deg)}
+#num{font-size:110px;font-weight:800;min-height:135px;text-shadow:0 0 30px #ff4fb4}
+/* rooftop */
+#roof{justify-content:flex-start;padding-top:12vh;transition:opacity 1.1s,transform 1.1s,visibility 1.1s,background 5s}
+#roof.dawn{background:#c96f8d}
+.city{position:absolute;bottom:0;left:0;right:0;height:34vh;display:flex;align-items:flex-end;gap:3px;z-index:-1}
+.city b{flex:1;background:#1c0f38 repeating-linear-gradient(transparent 0 9px,#ffd98a55 9px 12px)}
+#roof .pair{margin-top:auto;margin-bottom:6vh}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.1s!important}}
+.thread{fill:none;stroke:#ff8fd0;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px #ff4fb4);transition:stroke-dashoffset 4s 1s}.on .thread{stroke-dashoffset:0}
+.n{animation:glow 3s ease-in-out infinite alternate}@keyframes glow{to{text-shadow:0 0 38px #ff4fb4,0 0 8px #fff}}
+.strip div{color:#fff;font:28px 'Great Vibes',cursive}
+.s{overflow-y:auto;justify-content:safe center}.s>*{flex-shrink:0}
+.pics{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:900px}
+figure{width:min(40vw,25vh,270px);background:#fff;padding:7px;color:#3a1c52;font:22px 'Great Vibes',cursive;box-shadow:0 0 24px #a44de8;cursor:pointer;opacity:0;transform:translateY(-40px) rotate(-5deg);transition:.8s}
+figure:nth-child(2){rotate:6deg}figure img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.on figure{opacity:1;transform:rotate(-3deg)}.on figure:nth-child(2){transition-delay:.6s}.on figure:nth-child(3){transition-delay:1.2s}
+.on figure.big{transform:scale(1.6);transition-delay:0s;position:relative;z-index:5}
+@media(min-width:800px){figure{width:min(26vw,44vh,280px)}h2{font-size:34px}.card{max-width:440px;font-size:18px}.pair{zoom:1.3}}
+</style></head><body>
+<section class="s on"><div class="n">Shamm, this is for you</div><h2>Turn your sound on</h2><button>Open it</button></section>
+<section class="s"><h1>2027</h1><h2>You’re invited to a party<br>Guest list: just you</h2><div class="n her"></div><button>I’ll be there</button></section>
+<section class="s"><h2>Miles apart tonight</h2><svg viewBox="0 0 300 170" width="100%" style="max-width:380px;overflow:visible"><path class="thread" pathLength="1" d="M30 120C40 20 130 20 150 75C170 20 260 20 270 120"/><g fill="#ffd6a5"><circle cx="30" cy="120" r="9"/><circle cx="270" cy="120" r="9" fill="#ffb3dd"/><text x="30" y="150" text-anchor="middle">Ray</text><text x="270" y="150" text-anchor="middle">Shamm</text></g></svg><h2>but under the same sky</h2><button>Come closer</button></section>
+<section class="s"><div class="beam"></div><div class="beam" style="animation-delay:-4s"></div><h2>I saved you the first dance</h2><div class="n names"></div><div class="pair"><i></i><i></i></div><button>Keep going</button></section>
+<section class="s"><h2>I kept the best of our 2026</h2><div class="pics"><figure><img src="golden-hour.jpg" alt="Ray and Shamm"><figcaption>golden hour</figcaption></figure><figure><img src="sleepy-us.jpg" alt="Ray and Shamm"><figcaption>sleepy us</figcaption></figure><figure><img src="red-day.jpg" alt="Ray and Shamm"><figcaption>my favourite smile</figcaption></figure></div><button>There’s a letter</button></section>
+<section class="s" id="letter"><h2>Before the clock strikes</h2><div class="card"><div class="n her" style="font-size:40px"></div><p id="msg"></p><div class="n from" style="font-size:36px;text-align:right"></div></div><button>Pour the drinks</button></section>
+<section class="s" id="toast"><h2>First glass, poured for you</h2><div class="glasses"><b>🥂</b></div><div id="num"></div><button id="go">Count down with me</button></section>
+<section class="s" id="roof"><h2 style="font-size:40px;font-weight:800">HAPPY NEW YEAR,</h2><div class="n her"></div><h2 id="wish">Far away tonight, still my midnight.</h2><div class="pair"><i></i><i></i></div><div class="city"></div><button id="again">Watch again</button></section>
+<canvas></canvas>
+<script>
+// EDIT THESE
+const HER="Shamm", ME="Ray";
+const LETTER="I wanted to be next to you at midnight. Distance had other plans, so I built us a party instead.\n\nThank you for every late call and every “miss you”.\n\nNext New Year, I want to say this in person.";
+
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+$$('.her').forEach(e=>e.textContent=HER);$('.from').textContent=ME;$('.names').textContent=ME+' & '+HER;
+$$('figure').forEach(f=>f.onclick=()=>f.classList.toggle('big'));
+for(let i=0;i<16;i++){const b=document.createElement('b');b.style.height=30+Math.random()*70+'%';$('.city').append(b)}
+const S=$$('.s');let n=0,typer,timers=[],ac;
+const later=(f,t)=>timers.push(setTimeout(f,t));
+function note(f,t=0,d=1.2){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+t;o.frequency.value=f;g.gain.setValueAtTime(.12,a);g.gain.exponentialRampToValueAtTime(.001,a+d);o.connect(g).connect(ac.destination);o.start(a);o.stop(a+d)}
+const chime=()=>[523,659,784,1047].forEach((f,i)=>note(f,i*.14));
+function show(i){S[n].classList.remove('on');n=i;S[n].classList.add('on');chime();
+ if(n==1)warp=90;
+ if(S[n].id=='letter'){let k=0;clearInterval(typer);typer=setInterval(()=>{$('#msg').textContent=LETTER.slice(0,++k);if(k>=LETTER.length)clearInterval(typer)},35)}}
+S.forEach((s,i)=>{const b=s.querySelector('button');if(i<6)b.onclick=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)}catch(e){}music();show(i+1)}});
+let band;function music(){if(band)return;const m=[262,330,392,494,440,392,330,392,220,262,330,440,392,330,294,330];let k=0;band=setInterval(()=>{note(m[k%16],0,1.8);if(k%4==0)note(m[k%16]/2,0,2.4);k++},520)}
+const heart=(X,Y,v)=>H1.push({x:X,y:Y,v,s:10+Math.random()*16,l:220});let H1=[];
+onpointerdown=e=>{for(let i=0;i<5;i++)heart(e.clientX+Math.random()*50-25,e.clientY,1+Math.random()*2)};
+const stars=Array.from({length:90},()=>[Math.random(),Math.random(),Math.random()*7]);
+$('#go').onclick=e=>{e.target.style.visibility='hidden';$('#toast').classList.add('clink');note(1568,.8,2);
+ for(let i=0;i<10;i++)later(()=>{$('#num').textContent=10-i;note(440,0,.3)},1200+i*1000);
+ later(()=>{show(7);party=true;later(()=>{$('#roof').classList.add('dawn');$('#wish').textContent='Here’s to every sunrise after this one.'},12000)},11200)};
+$('#again').onclick=()=>{timers.forEach(clearTimeout);party=false;P=[];$('#roof').classList.remove('dawn');$('#toast').classList.remove('clink');$('#num').textContent='';$('#go').style.visibility='';$('#wish').textContent='Far away tonight, still my midnight.';show(0)};
+const c=$('canvas'),x=c.getContext('2d');let W,H,P=[],warp=0,party=false,t=0;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight}size();onresize=size;
+(function loop(){x.clearRect(0,0,W,H);t++;
+ for(const [a,b,f] of stars){x.fillStyle=`rgba(255,235,255,${.35+.35*Math.sin(t/30+f)})`;x.fillRect(a*W,b*H*.75,2,2)}
+ if(t%40==0)heart(Math.random()*W,H+20,.6+Math.random());
+ H1=H1.filter(p=>--p.l>0);for(const p of H1){p.y-=p.v;x.globalAlpha=Math.min(.8,p.l/80);x.fillStyle='#ff8fd0';x.font=p.s+'px serif';x.fillText('♥\uFE0E',p.x+Math.sin((t+p.l)/25)*12,p.y)}x.globalAlpha=1;
+ if(warp>0){warp--;for(let i=0;i<70;i++){const a=Math.random()*7,r=Math.random()*H*.6;x.strokeStyle=`hsla(${270+Math.random()*60},100%,80%,${warp/90})`;x.beginPath();x.moveTo(W/2+Math.cos(a)*r,H/2+Math.sin(a)*r);x.lineTo(W/2+Math.cos(a)*r*1.4,H/2+Math.sin(a)*r*1.4);x.stroke()}}
+ if(party&&t%28==0){const X=Math.random()*W,Y=H*(.1+Math.random()*.4),h=Math.random()*360;for(let i=0;i<60;i++){const a=i/60*6.283,v=1+Math.random()*3;P.push({x:X,y:Y,u:Math.cos(a)*v,v:Math.sin(a)*v,l:70,h})}note(110+Math.random()*60,0,.4)}
+ P=P.filter(p=>--p.l>0);for(const p of P){p.x+=p.u;p.y+=p.v;p.v+=.03;x.fillStyle=`hsla(${p.h},100%,75%,${p.l/70})`;x.fillRect(p.x,p.y,3,3)}
+ requestAnimationFrame(loop)})();
+</script></body></html>
